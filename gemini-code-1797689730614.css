@@ -1,0 +1,265 @@
+/* =========================================================
+   FAQ Chatbot Widget Styles (Prefix: faq-widget-)
+   ========================================================= */
+
+.faq-widget-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  z-index: 2147483000;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-widget-launcher:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.06);
+}
+
+.faq-widget-box {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 365px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  max-height: calc(100vh - 120px);
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  border: 1px solid #e2e8f0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2147483001;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.faq-widget-box.faq-widget-open {
+  display: flex;
+  animation: faqWidgetSlideUp 0.22s ease-out;
+}
+
+@keyframes faqWidgetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* হেডার */
+.faq-widget-header {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faq-widget-title-wrap h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.faq-widget-title-wrap span {
+  display: block;
+  font-size: 12px;
+  color: #dbeafe;
+  margin-top: 2px;
+}
+
+.faq-widget-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-widget-btn {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.faq-widget-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.faq-widget-close-btn {
+  font-size: 16px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+
+/* মেসেজ এরিয়া ও বাবল (Flexbox) */
+.faq-widget-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.faq-widget-row {
+  display: flex;
+  width: 100%;
+}
+
+.faq-widget-row.faq-widget-user {
+  justify-content: flex-end; /* ইউজারের মেসেজ ডানদিকে */
+}
+
+.faq-widget-row.faq-widget-bot {
+  justify-content: flex-start; /* বটের মেসেজ বামদিকে */
+}
+
+.faq-widget-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-line;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.faq-widget-row.faq-widget-user .faq-widget-bubble {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.faq-widget-row.faq-widget-bot .faq-widget-bubble {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+
+/* টাইপিং ইন্ডিকেটর */
+.faq-widget-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.faq-widget-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.faq-widget-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: #64748b;
+  border-radius: 50%;
+  animation: faqWidgetBounce 1.2s infinite ease-in-out;
+}
+
+.faq-widget-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.faq-widget-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes faqWidgetBounce {
+  0%, 80%, 100% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ইনপুট ফর্ম */
+.faq-widget-form {
+  display: flex;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  gap: 8px;
+}
+
+.faq-widget-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.faq-widget-input:focus {
+  border-color: #2563eb;
+}
+
+.faq-widget-send-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.faq-widget-send-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* মোবাইল রেসপন্সিভ */
+@media (max-width: 480px) {
+  .faq-widget-box {
+    bottom: 0;
+    right: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .faq-widget-launcher {
+    bottom: 16px;
+    right: 16px;
+  }
+}
