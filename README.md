@@ -5,8 +5,7 @@ WebBuddy is a lightweight, responsive rule-based chat widget built with HTML, CS
 
 **1. How to Add It to Your Website:**
 * Place `chatbot.css` and `chatbot.js` in your website project folder.
-* Add the CSS link inside the `<head>` section of your main HTML file:
-  <link rel="stylesheet" href="chatbot.css" />
+* Add the CSS link inside the `<head>` section of your main HTML file:<link rel="stylesheet" href="chatbot.css" />
   
 * Add the JS script right before the closing `</body>` tag of your main HTML file:
   <script src="chatbot.js"></script>
